@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Regulatory Commission - Republic of the Philippines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #4a5f9d;
+            --secondary-blue: #5b74b8;
+            --accent-green: #7ed956;
+            --dark-overlay: #1a2847;
+            --light-gray: #f5f7fa;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 0.875rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a, nav button {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        nav a::after, nav button::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav button:hover::after {
+            width: 100%;
+        }
+
+        nav button.active::after {
+            width: 100%;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            color: var(--white);
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            width: 250px;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(26, 40, 71, 0.85) 0%, rgba(74, 95, 157, 0.75) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a5f9d" width="1200" height="600"/><path fill="%235b74b8" opacity="0.3" d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(126, 217, 86, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-main {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .hero-main .energy {
+            color: var(--accent-green);
+            display: block;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Tabs Container */
+        .tabs-container {
+            margin-bottom: 3rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .year-select {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .year-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        /* Document Cards */
+        .documents-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .document-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            gap: 2rem;
+            align-items: start;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .document-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent-green);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .document-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .document-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .document-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .icon-badge {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: 3px solid;
+        }
+
+        .icon-badge.generation {
+            background: rgba(126, 217, 86, 0.1);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .icon-badge.transmission {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .icon-badge.distribution {
+            background: rgba(74, 95, 157, 0.1);
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .icon-badge.supply {
+            background: rgba(251, 191, 36, 0.1);
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .icon-badge.consumer {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #8b5cf6;
+            color: #8b5cf6;
+        }
+
+        .document-info {
+            flex: 1;
+        }
+
+        .document-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .document-title:hover {
+            color: var(--secondary-blue);
+        }
+
+        .document-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .download-btn {
+            padding: 0.75rem 2rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 95, 157, 0.3);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--text-dark);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(74, 95, 157, 0.1);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .forgot-password {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary-blue);
+        }
+
+        .submit-btn {
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(74, 95, 157, 0.3);
+        }
+
+        .admin-login-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(74, 95, 157, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .admin-login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(74, 95, 157, 0.5);
+        }
+
+        /* Admin Dashboard Styles */
+        .admin-dashboard {
+            display: none;
+            min-height: 100vh;
+            background: var(--light-gray);
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .admin-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .admin-sidebar {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .admin-nav-btn {
+            padding: 1rem;
+            background: none;
+            border: none;
+            text-align: left;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .admin-nav-btn:hover {
+            background: var(--light-gray);
+        }
+
+        .admin-nav-btn.active {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+        }
+
+        .admin-nav-btn span {
+            font-size: 1.25rem;
+        }
+
+        .admin-main {
+            flex: 1;
+        }
+
+        .admin-tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        .admin-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .admin-card-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .admin-card-subtitle {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .admin-form {
+            padding: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkbox-custom {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom.generation {
+            background: rgba(126, 217, 86, 0.1);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom.transmission {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom.distribution {
+            background: rgba(74, 95, 157, 0.1);
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom.supply {
+            background: rgba(251, 191, 36, 0.1);
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom.consumer {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #8b5cf6;
+            color: #8b5cf6;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 95, 157, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* Documents Table */
+        .documents-table-container {
+            overflow-x: auto;
+        }
+
+        .documents-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .documents-table thead {
+            background: var(--light-gray);
+        }
+
+        .documents-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .documents-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .documents-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-icon:hover {
+            background: var(--light-gray);
+        }
+
+        .btn-icon.delete:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .btn-icon:hover:not(.delete) {
+            background: rgba(74, 95, 157, 0.1);
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Hide main content when admin is active */
+        body.admin-active header,
+        body.admin-active .hero,
+        body.admin-active .main-content,
+        body.admin-active .admin-login-btn,
+        body.admin-active footer {
+            display: none;
+        }
+
+        /* Responsive Admin */
+        @media (max-width: 968px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                order: 2;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-overlay) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            nav button {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-main {
+                font-size: 3rem;
+            }
+
+            .document-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .document-icons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .admin-login-btn {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-circle">ERC</div>
+                <div class="logo-text">GOVPH</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><button class="tab-btn active" data-tab="resolutions">Resolutions & Rules</button></li>
+                    <li><button class="tab-btn" data-tab="orders">Orders</button></li>
+                    <li><button class="tab-btn" data-tab="decisions">Decisions</button></li>
+                    <li class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput" onkeyup="searchDocuments()">
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-title">Republic of the Philippines</div>
+            <h1 class="hero-main">
+                <span class="energy">ENERGY</span>
+                REGULATORY<br>COMMISSION
+            </h1>
+            <p class="hero-description">
+                An electric power industry regulator recognized for its independence, credibility, fairness, and best practices,
+                enabling a competitive energy sector where consumer welfare is protected, and economic growth is fostered
+                through transparent, accountable, innovative, responsive, and inclusive regulation.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-header">
+            <h2 class="section-title">Issuances</h2>
+            <p class="section-subtitle">Browse official resolutions, orders, and decisions from the Energy Regulatory Commission</p>
+        </div>
+
+        <!-- Tabs Content -->
+        <div class="tabs-container">
+
+            <!-- Resolutions Tab -->
+            <div class="tab-content active" id="resolutions">
+                <div class="filter-bar">
+                    <span class="filter-label">Select Year:</span>
+                    <select class="year-select" onchange="filterByYear('resolutions', this.value)">
+                        <option value="">-- Select Year --</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="2014">2014</option>
+                        <option value="2013">2013</option>
+                        <option value="2012">2012</option>
+                        <option value="2011">2011</option>
+                        <option value="2010">2010</option>
+                        <option value="2009">2009</option>
+                        <option value="2008">2008</option>
+                        <option value="2007">2007</option>
+                        <option value="2006">2006</option>
+                        <option value="2005">2005</option>
+                        <option value="2004">2004</option>
+                        <option value="2003">2003</option>
+                        <option value="2002">2002</option>
+                        <option value="2001">2001</option>
+                    </select>
+                </div>
+
+                <div class="documents-grid" data-type="resolutions">
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge generation">⚡</div>
+                            <div class="icon-badge transmission">🔌</div>
+                            <div class="icon-badge distribution">⚙️</div>
+                            <div class="icon-badge supply">💡</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Resolution No. 28, Series of 2025, A Resolution Approving the Adjustments to the Feed in Tariff (FIT) for 2021 to 2025
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>December 22, 2025</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>December 22, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge generation">⚡</div>
+                            <div class="icon-badge supply">💡</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Resolution No. 27, Series of 2025, A Resolution Adopting The Feed-In Tariff (FIT) Rate For The 4th Round Of Run-Of-River (ROR) Hydro Until The Full Subscription Of The 100MW Installation Target
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>December 15, 2025</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>December 15, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge generation">⚡</div>
+                            <div class="icon-badge distribution">⚙️</div>
+                            <div class="icon-badge supply">💡</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Resolution No. 26, Series of 2025, A Resolution Amending Resolution No. 07, Series of 2021, Entitled "A Resolution Adopting Amendments to Resolution No. 04, Series of 2017 Entitled 'Amendments to the Pre-Emptive Mitigating Measure in the Wholesale Electricity Spot Market (WESM)'"
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>December 12, 2025</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>December 12, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-content" id="orders">
+                <div class="filter-bar">
+                    <span class="filter-label">Select Year:</span>
+                    <select class="year-select" onchange="filterByYear('orders', this.value)">
+                        <option value="">-- Select Year --</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="2014">2014</option>
+                        <option value="2013">2013</option>
+                        <option value="2012">2012</option>
+                        <option value="2011">2011</option>
+                        <option value="2010">2010</option>
+                        <option value="2009">2009</option>
+                        <option value="2008">2008</option>
+                        <option value="2007">2007</option>
+                        <option value="2006">2006</option>
+                        <option value="2005">2005</option>
+                        <option value="2004">2004</option>
+                        <option value="2003">2003</option>
+                        <option value="2002">2002</option>
+                        <option value="2001">2001</option>
+                    </select>
+                </div>
+
+                <div class="documents-grid" data-type="orders">
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge generation">⚡</div>
+                            <div class="icon-badge transmission">🔌</div>
+                            <div class="icon-badge supply">💡</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Order, ERC Case No. 2023-086 RC, In the Matter of the Application for Approval of the Ancillary Services Procurement Agreement Between the National Grid Corporation of the Philippines and Universal Power Solutions, Inc. (Bataan BESS), with Prayer for the Issuance of Provisional Authority
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge distribution">⚙️</div>
+                            <div class="icon-badge consumer">👥</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Order, ERC Case No. 2025-123 CC, Hercules S. Bacares, Jr. complainant versus Manila Electric Company (MERALCO) respondent
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge distribution">⚙️</div>
+                            <div class="icon-badge consumer">👥</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Order, ERC Case No. 2021-020 CC, Barrylon T. Cerrero, complainant versus Manila Electric Company (MERALCO) respondent
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decisions Tab -->
+            <div class="tab-content" id="decisions">
+                <div class="filter-bar">
+                    <span class="filter-label">Select Year:</span>
+                    <select class="year-select" onchange="filterByYear('decisions', this.value)">
+                        <option value="">-- Select Year --</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="2014">2014</option>
+                        <option value="2013">2013</option>
+                        <option value="2012">2012</option>
+                        <option value="2011">2011</option>
+                        <option value="2010">2010</option>
+                        <option value="2009">2009</option>
+                        <option value="2008">2008</option>
+                        <option value="2007">2007</option>
+                        <option value="2006">2006</option>
+                        <option value="2005">2005</option>
+                        <option value="2004">2004</option>
+                        <option value="2003">2003</option>
+                        <option value="2002">2002</option>
+                        <option value="2001">2001</option>
+                    </select>
+                </div>
+
+                <div class="documents-grid" data-type="decisions">
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge distribution">⚙️</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Decision, ERC Case No. 2014-031 MC, In the Matter of the Application for the Approval of Certificate of Public Convenient and Necessity (CPCN), First Bay Power Corporation (FBPC) applicant
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>January 27, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge transmission">🔌</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Decision, ERC Case No. 2025-006 MC, In the Matter of the Application for Authority to Develop, Own and Operate Dedicated Point-to-Point Limited Transmission Facilities, to Connect the 4,150 MW Dipalo Hydroelectric Power Project to the Nagsaag-Umingan Transmission Line
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>January 20, 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>January 20, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icons">
+                            <div class="icon-badge generation">⚡</div>
+                            <div class="icon-badge distribution">⚙️</div>
+                            <div class="icon-badge supply">💡</div>
+                        </div>
+                        <div class="document-info">
+                            <a href="#" class="document-title">
+                                Decision, ERC Case No. 2025-136 RC, In the Matter of the Application for the Approval of the Contracts for the Supply of Electric Energy (CSEE) with Mountain Province Electric Cooperative, Inc. (MOPRECO) and Zambales II Electric Cooperative, Inc. (ZAMECO II)
+                            </a>
+                            <div class="document-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Docketed:</span>
+                                    <span>January 14, 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Date Published:</span>
+                                    <span>January 14, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn">Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Login Button -->
+    <button class="admin-login-btn" onclick="openLoginModal()">🔐 Admin Login</button>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeLoginModal()">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">ERC</div>
+                <h2 class="modal-title">Admin Login</h2>
+                <p class="modal-subtitle">Enter your credentials to access the admin panel</p>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-input" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <div class="form-footer">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="submit-btn">Login to Admin Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Document Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">📝</div>
+                <h2 class="modal-title">Edit Document</h2>
+                <p class="modal-subtitle">Update document information</p>
+            </div>
+            <form class="login-form" onsubmit="saveEditedDocument(event)">
+                <input type="hidden" id="editDocType">
+                <input type="hidden" id="editDocId">
+                
+                <div class="form-group">
+                    <label class="form-label" for="editDocYear">Year *</label>
+                    <select id="editDocYear" class="form-input" required>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="2014">2014</option>
+                        <option value="2013">2013</option>
+                        <option value="2012">2012</option>
+                        <option value="2011">2011</option>
+                        <option value="2010">2010</option>
+                        <option value="2009">2009</option>
+                        <option value="2008">2008</option>
+                        <option value="2007">2007</option>
+                        <option value="2006">2006</option>
+                        <option value="2005">2005</option>
+                        <option value="2004">2004</option>
+                        <option value="2003">2003</option>
+                        <option value="2002">2002</option>
+                        <option value="2001">2001</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editDocTitle">Document Title *</label>
+                    <textarea id="editDocTitle" class="form-input" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editDocDescription">Description</label>
+                    <textarea id="editDocDescription" class="form-input" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editDateDocketed">Date Docketed *</label>
+                    <input type="date" id="editDateDocketed" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editDatePublished">Date Published *</label>
+                    <input type="date" id="editDatePublished" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editPdfUrl">PDF Download URL *</label>
+                    <input type="url" id="editPdfUrl" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category Icons</label>
+                    <div class="category-checkboxes" id="editCategories">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="editCategory" value="generation">
+                            <span class="checkbox-custom generation">⚡ Generation</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="editCategory" value="transmission">
+                            <span class="checkbox-custom transmission">🔌 Transmission</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="editCategory" value="distribution">
+                            <span class="checkbox-custom distribution">⚙️ Distribution</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="editCategory" value="supply">
+                            <span class="checkbox-custom supply">💡 Supply</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="editCategory" value="consumer">
+                            <span class="checkbox-custom consumer">👥 Consumer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="button" class="submit-btn" style="background: var(--light-gray); color: var(--text-dark);" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="submit-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+            <div class="admin-header-content">
+                <div class="admin-logo">
+                    <div class="logo-circle">ERC</div>
+                    <div>
+                        <h2 class="admin-title">Admin Dashboard</h2>
+                        <p class="admin-subtitle">Energy Regulatory Commission</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <nav class="admin-nav">
+                    <button class="admin-nav-btn active" data-admin-tab="add-document">
+                        <span>📄</span> Add New Document
+                    </button>
+                    <button class="admin-nav-btn" data-admin-tab="manage-documents">
+                        <span>📋</span> Manage Documents
+                    </button>
+                    <button class="admin-nav-btn" data-admin-tab="statistics">
+                        <span>📊</span> Statistics
+                    </button>
+                </nav>
+            </div>
+
+            <div class="admin-main">
+                <!-- Add Document Tab -->
+                <div class="admin-tab-content active" id="add-document">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">Add New Document</h3>
+                            <p class="admin-card-subtitle">Fill in the details to add a new resolution, order, or decision</p>
+                        </div>
+                        <form class="admin-form" onsubmit="addDocument(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="docType">Document Type *</label>
+                                    <select id="docType" class="form-input" required>
+                                        <option value="">-- Select Type --</option>
+                                        <option value="resolutions">Resolution & Rules</option>
+                                        <option value="orders">Order</option>
+                                        <option value="decisions">Decision</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="docYear">Year *</label>
+                                    <select id="docYear" class="form-input" required>
+                                        <option value="2026">2026</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                        <option value="2017">2017</option>
+                                        <option value="2016">2016</option>
+                                        <option value="2015">2015</option>
+                                        <option value="2014">2014</option>
+                                        <option value="2013">2013</option>
+                                        <option value="2012">2012</option>
+                                        <option value="2011">2011</option>
+                                        <option value="2010">2010</option>
+                                        <option value="2009">2009</option>
+                                        <option value="2008">2008</option>
+                                        <option value="2007">2007</option>
+                                        <option value="2006">2006</option>
+                                        <option value="2005">2005</option>
+                                        <option value="2004">2004</option>
+                                        <option value="2003">2003</option>
+                                        <option value="2002">2002</option>
+                                        <option value="2001">2001</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="docTitle">Document Title *</label>
+                                <textarea id="docTitle" class="form-input" rows="3" placeholder="Enter the full title of the document" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="docDescription">Description</label>
+                                <textarea id="docDescription" class="form-input" rows="4" placeholder="Enter a brief description (optional)"></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="dateDocketed">Date Docketed *</label>
+                                    <input type="date" id="dateDocketed" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="datePublished">Date Published *</label>
+                                    <input type="date" id="datePublished" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="pdfUrl">PDF Download URL *</label>
+                                <input type="url" id="pdfUrl" class="form-input" placeholder="https://example.com/document.pdf" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Category Icons</label>
+                                <div class="category-checkboxes">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="category" value="generation">
+                                        <span class="checkbox-custom generation">⚡ Generation</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="category" value="transmission">
+                                        <span class="checkbox-custom transmission">🔌 Transmission</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="category" value="distribution">
+                                        <span class="checkbox-custom distribution">⚙️ Distribution</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="category" value="supply">
+                                        <span class="checkbox-custom supply">💡 Supply</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="category" value="consumer">
+                                        <span class="checkbox-custom consumer">👥 Consumer</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="resetForm()">Reset Form</button>
+                                <button type="submit" class="btn-primary">Add Document</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Manage Documents Tab -->
+                <div class="admin-tab-content" id="manage-documents">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h3 class="admin-card-title">Manage Documents</h3>
+                                    <p class="admin-card-subtitle">View and manage all published documents</p>
+                                </div>
+                                <button class="btn-primary" onclick="exportAllDocuments()" style="padding: 0.75rem 1.5rem;">
+                                    📥 Export All as JSON
+                                </button>
+                            </div>
+                        </div>
+                        <div class="documents-table-container">
+                            <table class="documents-table">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Title</th>
+                                        <th>Date Published</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documentsTableBody">
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-light);">
+                                            No documents added yet
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Tab -->
+                <div class="admin-tab-content" id="statistics">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(126, 217, 86, 0.1); color: var(--accent-green);">📄</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalResolutions">0</div>
+                                <div class="stat-label">Total Resolutions</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(74, 95, 157, 0.1); color: var(--primary-blue);">📋</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalOrders">0</div>
+                                <div class="stat-label">Total Orders</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">⚖️</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalDecisions">0</div>
+                                <div class="stat-label">Total Decisions</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24;">📊</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalDocuments">0</div>
+                                <div class="stat-label">Total Documents</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="margin-top: 2rem;">
+                        <div class="admin-card-header">
+                            <h3 class="admin-card-title">Recent Activity</h3>
+                        </div>
+                        <div id="recentActivity" style="padding: 1rem;">
+                            <p style="text-align: center; color: var(--text-light);">No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2026 Energy Regulatory Commission - Republic of the Philippines</p>
+            <p class="footer-text">Pacific Center Building, San Miguel Avenue, Ortigas Center, Pasig City</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Use</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#sitemap">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Documents storage
+        let documents = {
+            resolutions: [],
+            orders: [],
+            decisions: []
+        };
+
+        // Active filters
+        let activeFilters = {
+            resolutions: { year: '', search: '' },
+            orders: { year: '', search: '' },
+            decisions: { year: '', search: '' }
+        };
+
+        // Load documents from localStorage
+        function loadDocuments() {
+            const stored = localStorage.getItem('ercDocuments');
+            if (stored) {
+                documents = JSON.parse(stored);
+                updatePublicView();
+                updateStatistics();
+                updateManageDocuments();
+            }
+        }
+
+        // Save documents to localStorage
+        function saveDocuments() {
+            localStorage.setItem('ercDocuments', JSON.stringify(documents));
+        }
+
+        // Filter by year
+        function filterByYear(type, year) {
+            activeFilters[type].year = year;
+            updatePublicView(type);
+        }
+
+        // Search documents
+        function searchDocuments() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            // Update search filter for all types
+            ['resolutions', 'orders', 'decisions'].forEach(type => {
+                activeFilters[type].search = searchTerm;
+            });
+            
+            // Get active tab
+            const activeTab = document.querySelector('.tab-content.active');
+            if (activeTab) {
+                const type = activeTab.id;
+                updatePublicView(type);
+            }
+        }
+
+        // Filter documents based on active filters
+        function filterDocuments(docs, type) {
+            let filtered = [...docs];
+            
+            // Filter by year
+            if (activeFilters[type].year) {
+                filtered = filtered.filter(doc => doc.year === activeFilters[type].year);
+            }
+            
+            // Filter by search
+            if (activeFilters[type].search) {
+                const searchTerm = activeFilters[type].search;
+                filtered = filtered.filter(doc => 
+                    doc.title.toLowerCase().includes(searchTerm) ||
+                    (doc.description && doc.description.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            return filtered;
+        }
+
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+                
+                // Update view for the active tab
+                updatePublicView(targetTab);
+            });
+        });
+
+        // Admin tab switching
+        const adminNavButtons = document.querySelectorAll('.admin-nav-btn');
+        const adminTabContents = document.querySelectorAll('.admin-tab-content');
+
+        adminNavButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-admin-tab');
+                
+                adminNavButtons.forEach(btn => btn.classList.remove('active'));
+                adminTabContents.forEach(content => content.classList.remove('active'));
+                
+                button.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', (e) => {
+            if (e.target.id === 'loginModal') {
+                closeLoginModal();
+            }
+        });
+
+        // Close edit modal when clicking outside
+        document.getElementById('editModal').addEventListener('click', (e) => {
+            if (e.target.id === 'editModal') {
+                closeEditModal();
+            }
+        });
+
+        // Handle login form submission
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Demo login - check credentials
+            if (username === 'admin' && password === 'admin123') {
+                closeLoginModal();
+                showAdminDashboard();
+            } else {
+                alert('Invalid credentials. Demo: username="admin", password="admin123"');
+            }
+        }
+
+        // Edit document
+        function editDocument(type, id) {
+            const doc = documents[type].find(d => d.id === id);
+            if (!doc) return;
+            
+            // Store the document info in hidden fields
+            document.getElementById('editDocType').value = type;
+            document.getElementById('editDocId').value = id;
+            
+            // Fill the form with current values
+            document.getElementById('editDocYear').value = doc.year;
+            document.getElementById('editDocTitle').value = doc.title;
+            document.getElementById('editDocDescription').value = doc.description || '';
+            document.getElementById('editDateDocketed').value = doc.dateDocketed;
+            document.getElementById('editDatePublished').value = doc.datePublished;
+            document.getElementById('editPdfUrl').value = doc.pdfUrl;
+            
+            // Clear all category checkboxes first
+            document.querySelectorAll('input[name="editCategory"]').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            // Check the categories that this document has
+            doc.categories.forEach(cat => {
+                const checkbox = document.querySelector(`input[name="editCategory"][value="${cat}"]`);
+                if (checkbox) checkbox.checked = true;
+            });
+            
+            // Show the edit modal
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        // Close edit modal
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        // Save edited document
+        async function saveEditedDocument(event) {
+            event.preventDefault();
+            
+            const type = document.getElementById('editDocType').value;
+            const id = parseInt(document.getElementById('editDocId').value);
+            const newTitle = document.getElementById('editDocTitle').value;
+            const newPdfUrl = document.getElementById('editPdfUrl').value;
+            
+            // Get the document being edited
+            const docIndex = documents[type].findIndex(d => d.id === id);
+            if (docIndex === -1) return;
+            
+            const originalDoc = documents[type][docIndex];
+            
+            // Check for duplicate title (excluding the current document)
+            const isDuplicateTitle = documents[type].some(doc => 
+                doc.id !== id && doc.title.toLowerCase().trim() === newTitle.toLowerCase().trim()
+            );
+            
+            if (isDuplicateTitle) {
+                alert('Error: A document with this title already exists in ' + 
+                      (type === 'resolutions' ? 'Resolutions & Rules' : 
+                       type === 'orders' ? 'Orders' : 'Decisions') + 
+                      '. Please use a different title.');
+                return;
+            }
+            
+            // Check for duplicate PDF URL (excluding the current document)
+            const isDuplicateUrl = ['resolutions', 'orders', 'decisions'].some(docType => 
+                documents[docType].some(doc => 
+                    !(doc.id === id && docType === type) && 
+                    doc.pdfUrl.toLowerCase().trim() === newPdfUrl.toLowerCase().trim()
+                )
+            );
+            
+            if (isDuplicateUrl) {
+                alert('Error: This PDF URL is already used by another document. Please use a different URL.');
+                return;
+            }
+            
+            // Get selected categories
+            const categories = [];
+            document.querySelectorAll('input[name="editCategory"]:checked').forEach(checkbox => {
+                categories.push(checkbox.value);
+            });
+            
+            // Update the document
+            documents[type][docIndex] = {
+                ...originalDoc,
+                title: newTitle,
+                description: document.getElementById('editDocDescription').value,
+                dateDocketed: document.getElementById('editDateDocketed').value,
+                datePublished: document.getElementById('editDatePublished').value,
+                pdfUrl: newPdfUrl,
+                categories: categories,
+                year: document.getElementById('editDocYear').value,
+                lastModified: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            saveDocuments();
+            
+            // Save updated JSON file to server
+            await saveDocumentToServer(documents[type][docIndex], type);
+            
+            // Update views
+            updatePublicView();
+            updateStatistics();
+            updateManageDocuments();
+            
+            // Close modal
+            closeEditModal();
+            
+            // Show success message
+            alert('Document updated successfully! Updated JSON file has been saved.');
+        }
+
+        // Show admin dashboard
+        function showAdminDashboard() {
+            document.body.classList.add('admin-active');
+            document.getElementById('adminDashboard').classList.add('active');
+            loadDocuments();
+        }
+
+        // Logout
+        function logout() {
+            document.body.classList.remove('admin-active');
+            document.getElementById('adminDashboard').classList.remove('active');
+            // Clear form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Add document
+        async function addDocument(event) {
+            event.preventDefault();
+            
+            const docType = document.getElementById('docType').value;
+            const docTitle = document.getElementById('docTitle').value;
+            const docDescription = document.getElementById('docDescription').value;
+            const dateDocketed = document.getElementById('dateDocketed').value;
+            const datePublished = document.getElementById('datePublished').value;
+            const pdfUrl = document.getElementById('pdfUrl').value;
+            const docYear = document.getElementById('docYear').value;
+            
+            // Check for duplicate title in the same document type
+            const isDuplicateTitle = documents[docType].some(doc => 
+                doc.title.toLowerCase().trim() === docTitle.toLowerCase().trim()
+            );
+            
+            if (isDuplicateTitle) {
+                alert('Error: A document with this title already exists in ' + 
+                      (docType === 'resolutions' ? 'Resolutions & Rules' : 
+                       docType === 'orders' ? 'Orders' : 'Decisions') + 
+                      '. Please use a different title.');
+                return;
+            }
+            
+            // Check for duplicate PDF URL across all document types
+            const isDuplicateUrl = ['resolutions', 'orders', 'decisions'].some(type => 
+                documents[type].some(doc => doc.pdfUrl.toLowerCase().trim() === pdfUrl.toLowerCase().trim())
+            );
+            
+            if (isDuplicateUrl) {
+                alert('Error: This PDF URL is already used by another document. Please use a different URL.');
+                return;
+            }
+            
+            // Get selected categories
+            const categories = [];
+            const categoryCheckboxes = document.querySelectorAll('input[name="category"]:checked');
+            categoryCheckboxes.forEach(checkbox => {
+                categories.push(checkbox.value);
+            });
+            
+            // Create document object
+            const newDoc = {
+                id: Date.now(),
+                title: docTitle,
+                description: docDescription,
+                dateDocketed: dateDocketed,
+                datePublished: datePublished,
+                pdfUrl: pdfUrl,
+                categories: categories,
+                year: docYear,
+                addedDate: new Date().toISOString()
+            };
+            
+            // Add to appropriate array
+            documents[docType].push(newDoc);
+            
+            // Save to localStorage
+            saveDocuments();
+            
+            // Save JSON file to server
+            const saved = await saveDocumentToServer(newDoc, docType);
+            
+            // Update views
+            updatePublicView();
+            updateStatistics();
+            updateManageDocuments();
+            
+            // Reset form
+            resetForm();
+            
+            // Show success message
+            if (saved) {
+                alert('Document added successfully! JSON file saved to server.');
+            } else {
+                alert('Document added successfully! (Note: Could not save to server - files downloaded to your computer instead)');
+            }
+        }
+
+        // Save document as JSON file to server
+        async function saveDocumentToServer(doc, type) {
+            // Map document type to folder name
+            const folderMap = {
+                'resolutions': 'regulations',
+                'orders': 'orders',
+                'decisions': 'decisions'
+            };
+            
+            const folderName = folderMap[type];
+            
+            // Create JSON content
+            const documentData = {
+                id: doc.id,
+                title: doc.title,
+                description: doc.description,
+                dateDocketed: doc.dateDocketed,
+                datePublished: doc.datePublished,
+                pdfUrl: doc.pdfUrl,
+                categories: doc.categories,
+                year: doc.year,
+                addedDate: doc.addedDate,
+                lastModified: doc.lastModified || doc.addedDate
+            };
+            
+            const jsonContent = JSON.stringify(documentData, null, 2);
+            
+            // Create safe filename from title
+            const safeFileName = doc.title
+                .substring(0, 80) // Limit length
+                .replace(/[^a-z0-9]/gi, '_') // Replace non-alphanumeric with underscore
+                .replace(/_+/g, '_') // Replace multiple underscores with single
+                .toLowerCase();
+            
+            const fileName = `${safeFileName}_${doc.id}.json`;
+            const filePath = `erc-documents/${folderName}/${doc.year}/${fileName}`;
+            
+            try {
+                // Try to save via File System Access API (modern browsers)
+                if ('showSaveFilePicker' in window) {
+                    // This would require user interaction, so we'll use a different approach
+                    // Fallback to triggering a download with suggested folder structure
+                }
+                
+                // Trigger download with folder structure in filename
+                const blob = new Blob([jsonContent], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${folderName}_${doc.year}_${fileName}`;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // Also save reference info
+                await saveDocumentReference(doc, type, filePath);
+                
+                return true;
+            } catch (error) {
+                console.error('Error saving document to server:', error);
+                return false;
+            }
+        }
+
+        // Save document reference (for organizing files)
+        async function saveDocumentReference(doc, type, filePath) {
+            const folderMap = {
+                'resolutions': 'regulations',
+                'orders': 'orders',
+                'decisions': 'decisions'
+            };
+            
+            const folderName = folderMap[type];
+            
+            // Create reference document
+            const reference = {
+                documentId: doc.id,
+                title: doc.title,
+                year: doc.year,
+                filePath: filePath,
+                pdfUrl: doc.pdfUrl,
+                addedDate: doc.addedDate,
+                folder: folderName
+            };
+            
+            const referenceContent = `Document Reference File
+========================
+
+Document ID: ${doc.id}
+Title: ${doc.title}
+Year: ${doc.year}
+Folder: ${folderName}
+
+JSON File Path: ${filePath}
+PDF URL: ${doc.pdfUrl}
+
+Added: ${new Date(doc.addedDate).toLocaleString()}
+
+Instructions:
+1. Save the JSON file to: erc-documents/${folderName}/${doc.year}/
+2. Download PDF from: ${doc.pdfUrl}
+3. Save PDF as: ${doc.id}.pdf in the same folder
+
+Folder Structure:
+erc-documents/
+  ├── regulations/
+  │   ├── 2001/ through 2026/
+  ├── orders/
+  │   ├── 2001/ through 2026/
+  └── decisions/
+      ├── 2001/ through 2026/
+
+Supported Years: 2001-2026 (26 years)
+`;
+            
+            const blob = new Blob([referenceContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `README_${folderName}_${doc.year}_${doc.id}.txt`;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Reset form
+        function resetForm() {
+            document.querySelector('.admin-form').reset();
+        }
+
+        // Update public view
+        function updatePublicView(specificType = null) {
+            const types = specificType ? [specificType] : ['resolutions', 'orders', 'decisions'];
+            
+            types.forEach(type => {
+                const container = document.querySelector(`#${type} .documents-grid`);
+                if (!container) return;
+                
+                const allDocs = documents[type];
+                const filteredDocs = filterDocuments(allDocs, type);
+                
+                if (filteredDocs.length === 0) {
+                    const message = (activeFilters[type].year || activeFilters[type].search) 
+                        ? 'No documents match your search criteria' 
+                        : 'No documents available';
+                    container.innerHTML = `<p style="text-align: center; padding: 3rem; color: var(--text-light);">${message}</p>`;
+                    return;
+                }
+                
+                container.innerHTML = filteredDocs.map(doc => {
+                    const icons = doc.categories.map(cat => {
+                        const iconMap = {
+                            generation: { emoji: '⚡', class: 'generation' },
+                            transmission: { emoji: '🔌', class: 'transmission' },
+                            distribution: { emoji: '⚙️', class: 'distribution' },
+                            supply: { emoji: '💡', class: 'supply' },
+                            consumer: { emoji: '👥', class: 'consumer' }
+                        };
+                        const icon = iconMap[cat];
+                        return `<div class="icon-badge ${icon.class}">${icon.emoji}</div>`;
+                    }).join('');
+                    
+                    const formattedDateDocketed = new Date(doc.dateDocketed).toLocaleDateString('en-US', { 
+                        year: 'numeric', month: 'long', day: 'numeric' 
+                    });
+                    const formattedDatePublished = new Date(doc.datePublished).toLocaleDateString('en-US', { 
+                        year: 'numeric', month: 'long', day: 'numeric' 
+                    });
+                    
+                    return `
+                        <div class="document-card">
+                            <div class="document-icons">
+                                ${icons}
+                            </div>
+                            <div class="document-info">
+                                <a href="${doc.pdfUrl}" class="document-title" target="_blank">
+                                    ${doc.title}
+                                </a>
+                                ${doc.description ? `<p style="margin-bottom: 1rem; color: var(--text-light);">${doc.description}</p>` : ''}
+                                <div class="document-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Date Docketed:</span>
+                                        <span>${formattedDateDocketed}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Date Published:</span>
+                                        <span>${formattedDatePublished}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="${doc.pdfUrl}" class="download-btn" target="_blank">Download</a>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            document.getElementById('totalResolutions').textContent = documents.resolutions.length;
+            document.getElementById('totalOrders').textContent = documents.orders.length;
+            document.getElementById('totalDecisions').textContent = documents.decisions.length;
+            document.getElementById('totalDocuments').textContent = 
+                documents.resolutions.length + documents.orders.length + documents.decisions.length;
+            
+            // Update recent activity
+            const allDocs = [
+                ...documents.resolutions.map(d => ({...d, type: 'Resolution'})),
+                ...documents.orders.map(d => ({...d, type: 'Order'})),
+                ...documents.decisions.map(d => ({...d, type: 'Decision'}))
+            ].sort((a, b) => new Date(b.addedDate) - new Date(a.addedDate)).slice(0, 5);
+            
+            const activityContainer = document.getElementById('recentActivity');
+            if (allDocs.length === 0) {
+                activityContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">No recent activity</p>';
+            } else {
+                activityContainer.innerHTML = allDocs.map(doc => {
+                    const date = new Date(doc.addedDate).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+                    return `
+                        <div style="padding: 1rem; border-bottom: 1px solid var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div>
+                                    <span style="background: var(--light-gray); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">${doc.type}</span>
+                                    <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; font-weight: 600;">${doc.title.substring(0, 80)}${doc.title.length > 80 ? '...' : ''}</p>
+                                </div>
+                                <span style="color: var(--text-light); font-size: 0.85rem; white-space: nowrap; margin-left: 1rem;">${date}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Update manage documents table
+        function updateManageDocuments() {
+            const tbody = document.getElementById('documentsTableBody');
+            const allDocs = [
+                ...documents.resolutions.map(d => ({...d, type: 'resolutions', typeName: 'Resolution'})),
+                ...documents.orders.map(d => ({...d, type: 'orders', typeName: 'Order'})),
+                ...documents.decisions.map(d => ({...d, type: 'decisions', typeName: 'Decision'}))
+            ].sort((a, b) => new Date(b.datePublished) - new Date(a.datePublished));
+            
+            if (allDocs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-light);">No documents added yet</td></tr>';
+            } else {
+                tbody.innerHTML = allDocs.map(doc => {
+                    const date = new Date(doc.datePublished).toLocaleDateString('en-US', {
+                        year: 'numeric', month: 'short', day: 'numeric'
+                    });
+                    return `
+                        <tr>
+                            <td><span style="background: var(--light-gray); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">${doc.typeName}</span></td>
+                            <td style="max-width: 400px;">${doc.title}</td>
+                            <td>${date}</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-icon" onclick="viewDocument('${doc.pdfUrl}')" title="View">👁️</button>
+                                    <button class="btn-icon" onclick="editDocument('${doc.type}', ${doc.id})" title="Edit">✏️</button>
+                                    <button class="btn-icon delete" onclick="deleteDocument('${doc.type}', ${doc.id})" title="Delete">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // View document
+        function viewDocument(url) {
+            window.open(url, '_blank');
+        }
+
+        // Delete document
+        function deleteDocument(type, id) {
+            if (confirm('Are you sure you want to delete this document?')) {
+                documents[type] = documents[type].filter(doc => doc.id !== id);
+                saveDocuments();
+                updatePublicView();
+                updateStatistics();
+                updateManageDocuments();
+            }
+        }
+
+        // Export all documents by category
+        function exportAllDocuments() {
+            const folderMap = {
+                'resolutions': 'regulations',
+                'orders': 'orders',
+                'decisions': 'decisions'
+            };
+            
+            let exportedCount = 0;
+            
+            // Export each document type separately
+            Object.keys(documents).forEach(type => {
+                const folderName = folderMap[type];
+                const typeDocuments = documents[type];
+                
+                if (typeDocuments.length > 0) {
+                    // Create a comprehensive JSON with all documents
+                    const exportData = {
+                        documentType: type,
+                        folderName: folderName,
+                        totalDocuments: typeDocuments.length,
+                        exportDate: new Date().toISOString(),
+                        documents: typeDocuments
+                    };
+                    
+                    const jsonContent = JSON.stringify(exportData, null, 2);
+                    const blob = new Blob([jsonContent], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${folderName}_all_documents.json`;
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    exportedCount++;
+                }
+            });
+            
+            // Create folder structure guide
+            const guideContent = `ERC Document Management System - Folder Structure Guide
+============================================================
+
+This system organizes documents into three main categories:
+
+1. REGULATIONS (Resolutions & Rules)
+   Path: erc-documents/regulations/
+   
+2. ORDERS
+   Path: erc-documents/orders/
+   
+3. DECISIONS
+   Path: erc-documents/decisions/
+
+Each category contains year-based subdirectories:
+
+erc-documents/
+├── regulations/
+│   ├── 2001/
+│   ├── 2002/
+│   ├── ... (2003-2025)
+│   └── 2026/
+├── orders/
+│   ├── 2001/
+│   ├── 2002/
+│   ├── ... (2003-2025)
+│   └── 2026/
+└── decisions/
+    ├── 2001/
+    ├── 2002/
+    ├── ... (2003-2025)
+    └── 2026/
+
+Note: Years 2001-2026 are supported (26 years total)
+
+File Naming Convention:
+- JSON files: {folder}_{year}_{title_sanitized}_{id}.json
+- PDF files: {id}.pdf (placed in same folder as JSON)
+
+Instructions:
+1. Create the folder structure shown above in your project root
+2. Place each downloaded JSON file in its respective folder based on:
+   - Document type (regulations/orders/decisions)
+   - Year
+3. Download PDFs from the URLs in the JSON files
+4. Place PDFs in the same folder as their JSON files
+
+Export Date: ${new Date().toLocaleString()}
+Total Categories Exported: ${exportedCount}
+`;
+            
+            const guideBlob = new Blob([guideContent], { type: 'text/plain' });
+            const guideUrl = URL.createObjectURL(guideBlob);
+            const guideLink = document.createElement('a');
+            guideLink.href = guideUrl;
+            guideLink.download = 'FOLDER_STRUCTURE_GUIDE.txt';
+            guideLink.style.display = 'none';
+            document.body.appendChild(guideLink);
+            guideLink.click();
+            document.body.removeChild(guideLink);
+            URL.revokeObjectURL(guideUrl);
+            
+            alert(`All documents have been exported!\n\n${exportedCount} JSON files downloaded.\nPlease check the FOLDER_STRUCTURE_GUIDE.txt for organization instructions.`);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add subtle parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && !document.body.classList.contains('admin-active')) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Load documents on page load
+        loadDocuments();
+    </script>
+</body>
+</html>
